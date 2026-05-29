@@ -471,6 +471,13 @@ background:
     margin-top: 0;
 }
 
+#openOvrCalculator{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
 .ovr-hero-btn::before{
     content:'';
     position:absolute;

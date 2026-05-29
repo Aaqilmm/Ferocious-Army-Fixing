@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Mode Best Tactics - FC Mobile Domination</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <style>
+        /* ===========================
+           VARIABLES & THEME
+           =========================== */
+
+        /* ===========================
+           MANAGER MODE TACTICS STAT BAR
+           =========================== */
+        .manager-tactic-statbar {
+            margin: 2rem 0 0;
+            background: linear-gradient(135deg, rgba(255,154,0,0.08), rgba(255,77,46,0.05));
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .manager-tactic-statbar-inner {
+            padding: 1.25rem 1.25rem 1.75rem;
+        }
+        .manager-tactic-statbar-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 1rem;
+        }
+        .manager-tactic-statbar .stat-block {
+            margin: 1rem 0;
+        }
+        .manager-tactic-statbar .stat-section-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        .manager-tactic-statbar .stat-row {
+            display: grid;
+            grid-template-columns: 220px 1fr 44px;
+            gap: 0.75rem;
+            align-items: center;
+            margin: 0.55rem 0;
+        }
+        .manager-tactic-statbar .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .manager-tactic-statbar .bar-wrap {
+            height: 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+        .manager-tactic-statbar .bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--accent-primary), var(--neon-red));
+            transition: width 0.4s ease;
+        }
+        .manager-tactic-statbar .stat-value {
+            text-align: right;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-size: 0.95rem;
+        }
+        .manager-tactic-statbar .stat-row-text {
+            grid-template-columns: 220px 1fr 44px;
+        }
+        .manager-tactic-statbar .stat-text {
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .manager-tactic-statbar .stat-row,
+            .manager-tactic-statbar .stat-row-text {
+                grid-template-columns: 1fr;
+                gap: 0.35rem;
+            }
+            .manager-tactic-statbar .stat-value {
+                text-align: left;
+            }
+        }
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --bg-tertiary: #252d47;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --accent-primary: #ff9a00;
+            --accent-secondary: #ff4d2e;
+            --border-color: #2d3748;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --neon-orange: #ff9a00;
+            --neon-red: #ff4d2e;
+            --neon-cyan: #00d4ff;
+            --transition: all 0.3s ease;
+            --overlay-color: rgba(10, 15, 28, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===========================
+           NAVBAR STYLES
+           =========================== */
+        .navbar {
+            background: linear-gradient(135deg, rgba(20, 20, 25, 0.85), rgba(30, 25, 20, 0.88));
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid transparent;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), var(--neon-red), var(--accent-primary), transparent);
+            box-shadow: 0 0 12px rgba(255, 154, 0, 0.6), 0 0 24px rgba(255, 77, 46, 0.3);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .navbar-logo a {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-shadow: 0 0 14px rgba(0, 212, 255, 0.5);
+            text-decoration: none;
+        }
+
+        .navbar-logo a:hover {
+            color: var(--accent-primary);
+            text-shadow: 0 0 24px rgba(255, 154, 0, 0.9), 0 0 40px rgba(255, 154, 0, 0.5);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            position: relative;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px rgba(255, 154, 0, 0.5), 0 0 20px rgba(255, 154, 0, 0.3);
+        }
+
+        .nav-link.active {
+            color: var(--accent-primary);
+            text-shadow: 0 0 15px rgba(255, 154, 0, 0.9), 0 0 30px rgba(255, 77, 46, 0.6);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), var(--neon-red), transparent);
+            box-shadow: 0 0 8px rgba(255, 154, 0, 0.6);
+            border-radius: 2px;
+        }
+
+        .nav-cta {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #000000;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, #0088ff 100%);
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            border: 1px solid rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-cta:hover {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--neon-red) 100%);
+            border-color: rgba(255, 154, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 154, 0, 0.7), 0 0 40px rgba(255, 77, 46, 0.3);
+            filter: brightness(1.15);
+        }
+
+        /* ===========================
+           HERO SECTION
+           =========================== */
+        .hero {
+            min-height: 90vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/manager.jpeg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--accent-primary), var(--neon-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 154, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--neon-orange), var(--neon-red));
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            box-shadow: 0 0 30px rgba(255, 154, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(255, 154, 0, 0.8), 0 0 60px rgba(255, 77, 46, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* ===========================
+           CONTENT SECTION
+           =========================== */
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section{
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--neon-red), transparent);
+            box-shadow: 0 0 15px rgba(255, 154, 0, 0.6);
+        }
+
+        .subsection {
+            margin-bottom: 3rem;
+        }
+
+        .subsection-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* ===========================
+           TABLES & HIGHLIGHT BOXES
+           =========================== */
+        .tactic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .tactic-table thead {
+            background: linear-gradient(135deg, rgba(255, 154, 0, 0.15), rgba(255, 77, 46, 0.1));
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tactic-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 0.95rem;
+        }
+
+        .tactic-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .tactic-table tbody tr:hover {
+            background-color: rgba(255, 154, 0, 0.05);
+        }
+
+        .tactic-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 154, 0, 0.1), rgba(255, 77, 46, 0.05));
+            border: 2px solid var(--border-color);
+            border-left: 4px solid var(--accent-primary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .highlight-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .highlight-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .highlight-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .highlight-content li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .highlight-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+        }
+
+        /* ===========================
+           TIPS CONTAINER
+           =========================== */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .tip-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--accent-primary), var(--neon-red));
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 154, 0, 0.2);
+            border-color: var(--accent-primary);
+        }
+
+        .tip-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--neon-red));
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .tip-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .tip-content {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* ===========================
+           TACTICS GRID
+           =========================== */
+        .tactics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        /* ===========================
+           EXTRA TACTICS GALLERY (MANAGER)
+           =========================== */
+        .tactics-images-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .tactics-image-card {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: center/cover no-repeat url('images/herohero1.png');
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transform: translateZ(0);
+            min-height: 220px;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+        }
+
+        /* darken background for readability */
+        .tactics-image-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        .tactics-image-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .tactics-image-card img {
+            width: 100%;
+            height: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .manager-formation-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 10px;
+            position: relative;
+        }
+
+.manager-formation-card.is-selected {
+            outline: 2px solid rgba(255, 154, 0, 0.95);
+            box-shadow:
+                0 0 0 3px rgba(255, 154, 0, 0.25),
+                0 0 22px rgba(255, 154, 0, 0.55),
+                0 0 55px rgba(255, 77, 46, 0.28);
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, rgba(255, 154, 0, 0.14), rgba(255, 77, 46, 0.08));
+        }
+
+        .manager-formation-card.is-selected .manager-formation-title {
+            color: #ffffff;
+            text-shadow:
+                0 0 12px rgba(255, 154, 0, 1),
+                0 0 28px rgba(255, 77, 46, 0.75),
+                0 0 52px rgba(255, 154, 0, 0.35);
+        }
+
+        .manager-formation-title {
+            font-size: 2.1rem;
+            font-weight: 900;
+            color: #bfe3ff;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-shadow:
+                0 0 10px rgba(0, 212, 255, 0.55),
+                0 0 22px rgba(255, 154, 0, 0.35),
+                0 0 42px rgba(255, 77, 46, 0.18);
+        }
+
+
+
+
+        .tactics-image-card {
+            transition: var(--transition);
+        }
+
+        .tactics-image-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 25px rgba(255, 154, 0, 0.18);
+        }
+
+        /* dropdown grid adapts but keeps bigger frames */
+        .more-tactics-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+
+        @media (max-width: 1200px) {
+            .tactics-images-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .more-tactics-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tactics-images-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .more-tactics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .tactics-image-card img {
+                height: 120px;
+            }
+        }
+
+
+        .tactic-section {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tactic-section:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 30px rgba(255, 154, 0, 0.15);
+        }
+
+        .tactic-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tactic-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ===========================
+           TRAITS GRID
+           =========================== */
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .trait-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .trait-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 25px rgba(255, 154, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .trait-position {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .trait-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .trait-list li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .trait-list li:last-child {
+            border-bottom: none;
+        }
+
+        .trait-list li::before {
+            content: '★';
+            color: var(--accent-primary);
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* ===========================
+           FOOTER
+           =========================== */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            margin-top: 5rem;
+            padding: 3rem 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* VS Attack-style footer: background image + overlay */
+        .footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/manager.jpeg');
+            background-size: cover;
+            background-position: center;
+            filter: saturate(120%) brightness(0.75);
+            transform: scale(1.02);
+        }
+
+        .footer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .footer > * {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .footer .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .md\:grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .gap-8 {
+            gap: 2rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .footer-contact p {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-links:hover {
+            color: var(--neon-red);
+            text-shadow: 0 0 15px rgba(255, 154, 0, 0.5);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .uppercase {
+            text-transform: uppercase;
+        }
+
+        .tracking-wider {
+            letter-spacing: 0.08em;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN
+           =========================== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            .md\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-container {
+                grid-template-columns: 1fr;
+            }
+
+            .traits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tactic-table {
+                font-size: 0.9rem;
+            }
+
+            .tactic-table th,
+            .tactic-table td {
+                padding: 0.8rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================
+         NAVBAR
+         =========================== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="index.html">Ferocious Army</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" id="nav-strategies" class="nav-link">Strategies</a></li>
+                <li><a href="index.html#showcase" class="nav-link">Leaks</a></li>
+                <li><a href="index.html#reviews" class="nav-link">Reviews</a></li>
+            </ul>
+            <a href="#discord" class="nav-cta">Join Now</a>
+        </div>
+    </nav>
+
+    <!-- ===========================
+         HERO SECTION
+         =========================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Manager Mode<br>Best Tactics</h1>
+            <p class="hero-subtitle">Master the Ultimate Strategy Guide to Reach FC Champion</p>
+            <a href="#tactics" class="hero-cta">Explore Tactics</a>
+        </div>
+    </section>
+
+    <!-- ===========================
+         MAIN CONTENT
+         =========================== -->
+    <div class="content-wrapper">
+        <!-- INTRODUCTION -->
+        <section class="content-section">
+            <h2 class="section-title">Understanding Manager Mode Tactics</h2>
+            <p class="subsection-text">
+                Manager Mode in EA Sports FC Mobile 26 gives you complete control over how your team plays. You're not just playing the game—you're making strategic decisions that determine your team's success. With multiple tactic options to choose from, you can tailor your game plan to suit your team's skills and your preferred playing style.
+            </p>
+            <p class="subsection-text">
+                The key to winning in Manager Mode lies in understanding the different tactic types and knowing when to adapt them based on your opponent, match situation, and team composition. While preset tactics like Attacking, Control, Counter, and Defensive have their strengths, the Custom tactic offers the most flexibility to succeed at the highest levels of competition.
+            </p>
+        </section>
+
+        <!-- TACTIC TYPES OVERVIEW -->
+        <section class="content-section">
+            <h2 class="section-title">Types of Manager Mode Tactics</h2>
+            <div class="subsection">
+                <p class="subsection-text">
+                    There are five main types of tactics in Manager Mode. Each has unique characteristics, but based on competitive experience, the Custom tactic is the most effective for reaching FC Champion. This is because you can freely edit your strategies during the game to adapt to changing conditions.
+                </p>
+                <div class="highlight-box">
+                    <div class="highlight-title">The Five Tactics</div>
+                    <div class="highlight-content">
+                        <ul>
+                            <li><strong>Attacking:</strong> Focuses on aggressive play and goal-scoring opportunities</li>
+                            <li><strong>Control:</strong> Emphasizes possession and midfield dominance</li>
+                            <li><strong>Counter:</strong> Built for quick transitions and counter-attacks</li>
+                            <li><strong>Defensive:</strong> Prioritizes defensive stability and risk minimization</li>
+                            <li><strong>Custom:</strong> Allows full customization of all tactical parameters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST TACTIC (I) -->
+        <section class="content-section">
+            <h2 class="section-title">Best Tactic (I) - Balanced Approach</h2>
+            <div class="tactics-grid">
+                <div class="tactic-section">
+                    <div class="tactic-name">Custom Settings - Tactic 1</div>
+                    <div class="tactic-desc">
+                        This Custom tactic is ideal for opponents whose Team OVR ratings and player quality are similar to yours. It provides a balanced approach that works well across all formations but is especially effective with 4-1-2-1-2 Narrow, 4-1-2-1-2 Wide, 4-3-3 Attack, and 4-3-3 Holding formations.
+                    </div>
+                    <table class="tactic-table">
+                        <thead>
+                            <tr>
+                                <th>Build Up</th>
+                                <th>Value</th>
+                                <th>Offence</th>
+                                <th>Value</th>
+                                <th>Defence</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Speed</td>
+                                <td>2</td>
+                                <td>Passing Tendency</td>
+                                <td>2</td>
+                                <td>Pressure</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>Passing Distance</td>
+                                <td>1</td>
+                                <td>Cross Tendency</td>
+                                <td>1</td>
+                                <td>Width</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>Mentality</td>
+                                <td>Attacking</td>
+                                <td>Shooting Tendency</td>
+                                <td>1</td>
+                                <td>Aggression</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>Positioning</td>
+                                <td>Free</td>
+                                <td>Positioning</td>
+                                <td>Free</td>
+                                <td>Back Line</td>
+                                <td>Cover</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="highlight-box">
+                        <div class="highlight-title">Tactical Adjustments</div>
+                        <div class="highlight-content">
+                            <strong>When Leading (2+ Goals):</strong> Reduce Build-Up Speed to 1, change Mentality to Balanced or Defensive, and switch Positioning to Organised. This slows the tempo and helps maintain your lead.
+                            <br><br>
+                            <strong>When Behind:</strong> Increase Build-Up Speed to 3, Offence Passing Tendency to 3, Defence Pressure to 3, and Defence Aggression to 2-3. This helps you quickly turn the tide or at least level the score.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST TACTIC (II) -->
+        <section class="content-section">
+            <h2 class="section-title">Best Tactic (II) - Aggressive Approach</h2>
+            <div class="tactics-grid">
+                <div class="tactic-section">
+                    <div class="tactic-name">Custom Settings - Tactic 2</div>
+                    <div class="tactic-desc">
+                        This Custom tactic is designed for opponents whose Team OVR ratings and player quality are significantly lower than your team. Use it when you have a clear advantage in squad strength. It works best with 4-2-4 and 4-3-3 Attack formations. Note: This tactic tends to tire players out, so make full use of your three-player substitutions.
+                    </div>
+                    <table class="tactic-table">
+                        <thead>
+                            <tr>
+                                <th>Build Up</th>
+                                <th>Value</th>
+                                <th>Offence</th>
+                                <th>Value</th>
+                                <th>Defence</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Speed</td>
+                                <td>2</td>
+                                <td>Passing Tendency</td>
+                                <td>3</td>
+                                <td>Pressure</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>Passing Distance</td>
+                                <td>1</td>
+                                <td>Cross Tendency</td>
+                                <td>1</td>
+                                <td>Width</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>Mentality</td>
+                                <td>Attacking</td>
+                                <td>Shooting Tendency</td>
+                                <td>2</td>
+                                <td>Aggression</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>Positioning</td>
+                                <td>Free</td>
+                                <td>Positioning</td>
+                                <td>Free</td>
+                                <td>Back Line</td>
+                                <td>Cover</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="highlight-box">
+                        <div class="highlight-title">Tactical Adjustments</div>
+                        <div class="highlight-content">
+                            <strong>When Leading (2+ Goals):</strong> Reduce Build-Up Speed to 1, change Mentality to Balanced or Defensive, and switch Positioning to Organised to consolidate your lead.
+                            <br><br>
+                            <strong>When Behind:</strong> Increase Build-Up Speed to 3 and Passing Distance to 2 to catch up quickly as possible.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST TRAITS -->
+        <section class="content-section">
+            <h2 class="section-title">Best Special Traits for Manager Mode</h2>
+            <p class="subsection-text" style="margin-bottom: 2rem;">
+                Special Traits can make a significant difference in Manager Mode. Try to use players with the following traits in their respective positions to maximize your team's performance.
+            </p>
+            <div class="traits-grid">
+                <div class="trait-card">
+                    <div class="trait-position">Attackers</div>
+                    <ul class="trait-list">
+                        <li>Power Header</li>
+                        <li>Beat Offside Trap</li>
+                        <li>Long Shot Taker</li>
+                    </ul>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-position">Midfielders</div>
+                    <ul class="trait-list">
+                        <li>Long Shot Taker</li>
+                        <li>Play Maker</li>
+                    </ul>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-position">Wingers</div>
+                    <ul class="trait-list">
+                        <li>Speed Dribbler</li>
+                        <li>Early Crosser</li>
+                    </ul>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-position">Defenders</div>
+                    <ul class="trait-list">
+                        <li>Power Header</li>
+                        <li>Dive Into Tackles</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANAGER MODE TIPS -->
+        <section class="content-section">
+            <h2 class="section-title">Manager Mode Tips & Strategies</h2>
+            <p class="subsection-text" style="margin-bottom: 30px;">
+                Beyond tactics, understanding the division system and matchmaking mechanics is crucial to climbing effectively and reaching FC Champion.
+            </p>
+            
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-number">1</div>
+                    <div class="tip-title">Understand Rating-Based Matchmaking</div>
+                    <div class="tip-content">
+                        Unlike VSA and H2H which are based on fans, Manager Mode matchmaking is based on your team rating. Winning increases your rating while losing decreases it. This difference is crucial—you can end up facing much stronger opponents even when in lower divisions if your rating climbs too high.
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">2</div>
+                    <div class="tip-title">Promote Every 10 Matches</div>
+                    <div class="tip-content">
+                        To climb efficiently without facing overmatched opponents, aim to get promoted within every 10 matches. If you can't promote, your rating may still climb, causing you to face opponents from higher divisions than yours—getting you stuck in lower divisions with stronger opponents.
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">3</div>
+                    <div class="tip-title">Strategic Timing</div>
+                    <div class="tip-content">
+                        Play Manager Mode a week before the season ends. This allows stronger opponents to advance to FC Champion first, leaving you facing weaker competition. You can then climb efficiently to FC Champion using this advantage.
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">4</div>
+                    <div class="tip-title">Squad Quality Matters</div>
+                    <div class="tip-content">
+                        If you still can't reach FC Champion using these strategies, the issue is likely your squad's quality, not your tactics. Upgrade your players to strengthen your team overall. With a strong squad and proper tactics, you'll execute strategies successfully.
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">5</div>
+                    <div class="tip-title">Make Adjustments Mid-Match</div>
+                    <div class="tip-content">
+                        The beauty of Custom tactics is flexibility. Watch your team's performance and adjust tactics during the match. If your defense is struggling, increase pressure and aggression. If you need to score, boost your attacking parameters.
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">6</div>
+                    <div class="tip-title">Manage Player Fatigue</div>
+                    <div class="tip-content">
+                        Aggressive tactics that use higher pressure and aggression settings tire players faster. Use your substitutions wisely to maintain player energy and performance throughout the match, especially in consecutive games.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTRA TACTICS GALLERY -->
+        <section class="content-section tactics-gallery-section">
+            <h2 class="section-title">MANAGER MODE TACTICS</h2>
+
+            <div class="subsection">
+                <p class="subsection-text">Pick your main tactics below. Add the tactical images into the boxes, and then explore more options using the dropdown gallery.</p>
+            </div>
+
+            <!-- 6 main boxes (formation headings instead of images) -->
+            <div class="tactics-images-grid main-tactics-grid">
+                <div class="tactics-image-card">
+                    <div class="manager-formation-card" data-tactic="1" role="button" tabindex="0">
+                        <div class="manager-formation-title">4-3-3 Attack</div>
+                    </div>
+                </div>
+                <div class="tactics-image-card">
+                    <div class="manager-formation-card" data-tactic="2" role="button" tabindex="0">
+                        <div class="manager-formation-title">4-3-3 Holding</div>
+                    </div>
+                </div>
+                <div class="tactics-image-card">
+                    <div class="manager-formation-card" data-tactic="3" role="button" tabindex="0">
+                        <div class="manager-formation-title">4-2-4</div>
+                    </div>
+                </div>
+                <div class="tactics-image-card">
+                    <div class="manager-formation-card" data-tactic="4" role="button" tabindex="0">
+                        <div class="manager-formation-title">4-1-2-1-2 Narrow</div>
+                    </div>
+                </div>
+                <div class="tactics-image-card">
+                    <div class="manager-formation-card" data-tactic="5" role="button" tabindex="0">
+                        <div class="manager-formation-title">4-2-1-3</div>
+                    </div>
+                </div>
+                <div class="tactics-image-card">
+                    <div class="manager-formation-card" data-tactic="6" role="button" tabindex="0">
+                        <div class="manager-formation-title">4-2-3-1 Narrow</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- dropdown for 6 more -->
+            <div class="subsection" style="margin-top: 3rem;">
+                <h3 class="subsection-title" style="margin-bottom: 1rem;">Explore other tactics</h3>
+                <details class="more-tactics">
+                    <summary>Show 6 more tactics</summary>
+
+                    <div class="tactics-images-grid more-tactics-grid">
+                        <!-- 6 additional tactics with labels -->
+                        <div class="tactics-image-card">
+                            <div class="manager-formation-card" data-tactic="7" role="button" tabindex="0">
+                                <div class="manager-formation-title">4-4-2 Holding</div>
+                            </div>
+                        </div>
+                        <div class="tactics-image-card">
+                            <div class="manager-formation-card" data-tactic="8" role="button" tabindex="0">
+                                <div class="manager-formation-title">3-5-2</div>
+                            </div>
+                        </div>
+                        <div class="tactics-image-card">
+                            <div class="manager-formation-card" data-tactic="9" role="button" tabindex="0">
+                                <div class="manager-formation-title">4-2-3-1 Wide</div>
+                            </div>
+                        </div>
+                        <div class="tactics-image-card">
+                            <div class="manager-formation-card" data-tactic="10" role="button" tabindex="0">
+                                <div class="manager-formation-title">5-4-1 Defend</div>
+                            </div>
+                        </div>
+                        <div class="tactics-image-card">
+                            <div class="manager-formation-card" data-tactic="11" role="button" tabindex="0">
+                                <div class="manager-formation-title">4-3-3 False 9</div>
+                            </div>
+                        </div>
+                        <div class="tactics-image-card">
+                            <div class="manager-formation-card" data-tactic="12" role="button" tabindex="0">
+                                <div class="manager-formation-title">4-1-4-1</div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Stat bar will be inserted here -->
+        </section>
+
+        <!-- KEY TAKEAWAYS -->
+        <section class="content-section">
+            <h2 class="section-title">Key Takeaways</h2>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">Tactics & Formation</div>
+                <div class="highlight-content">
+                    <ul>
+                        <li><strong>Choose Custom:</strong> Custom tactics outperform preset options because they allow real-time adjustments</li>
+                        <li><strong>Formation Compatibility:</strong> Different formations work better with different tactics—experiment to find your optimal setup</li>
+                        <li><strong>Adaptive Play:</strong> Adjust your tactical settings based on match situation, opponent strength, and current score</li>
+                        <li><strong>Balance is Key:</strong> Don't commit fully to one extreme; balanced tactics are most versatile</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 20px;">
+                <div class="highlight-title">Climbing to FC Champion</div>
+                <div class="highlight-content">
+                    <ul>
+                        <li><strong>Rating Management:</strong> Understand that your rating drives matchmaking difficulty, not just your division</li>
+                        <li><strong>Consistent Promotion:</strong> Target promotion every 10 matches to keep opponents at your level</li>
+                        <li><strong>Strategic Timing:</strong> Play later in the season when stronger players have already advanced</li>
+                        <li><strong>Squad Investment:</strong> Ensure your squad quality matches the tactics you're using</li>
+                        <li><strong>Special Traits:</strong> Build your team with players possessing beneficial traits for their positions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ===========================
+         FOOTER
+         =========================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand info -->
+                <div>
+                    <div class="navbar-logo">
+                        <a href="index.html">Ferocious Army</a>
+                    </div>
+                </div>
+                <!-- Contact info - discord -->
+                <div class="footer-contact">
+                    <p class="font-bold text-sm uppercase tracking-wider">Join us at</p>
+                    <a href="https://discord.gg/tEbCPmEH" class="footer-links">Discord</a>
+                </div>
+
+                <!-- Contact info - yt -->
+                <div class="footer-contact">
+                    <p class="font-bold text-sm uppercase tracking-wider">subscribe to us on</p>
+                    <a href="https://www.youtube.com/@FerociousArmy08" class="footer-links">You tube</a>
+                </div>
+            </div>
+            <!-- Footer bottom - Centered copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ferocious Army. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Navigation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navStratLink = document.getElementById('nav-strategies');
+            if (navStratLink) {
+                navStratLink.classList.add('active');
+            }
+
+            // ==========================
+            // Manager Mode Tactics Stat Bar
+            // ==========================
+            const STAT_BAR_ID = 'manager-tactic-statbar';
+
+            function clamp(n, min, max) {
+                return Math.max(min, Math.min(max, n));
+            }
+
+            function setBarFill(rowEl, value, maxBars) {
+                if (!rowEl) return;
+                const fill = rowEl.querySelector('.bar-fill');
+                const label = rowEl.querySelector('.stat-value');
+                if (!fill || !label) return;
+                const v = clamp(Number(value) || 0, 0, maxBars);
+                const pct = (v / maxBars) * 100;
+                fill.style.width = pct + '%';
+                label.textContent = String(v);
+            }
+
+            // Placeholder mapping for tactics 1..34
+            // Later replace these values with the real ones.
+            const tacticStats = {
+                // MAIN TACTICS (1-6)
+                // 1) 4-3-3 Attack
+                1:  { buildUpSpeed: 1, speed: 1, passingDistance: 1, mentality: 'Attack', position: 'Free', passingTendency: 1, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Free', pressure: 3, width: 1, aggression: 3, backLine: 'Cover' },
+
+                // 2) 4-3-3 Holding
+                2:  { buildUpSpeed: 1, speed: 1, passingDistance: 1, mentality: 'Attack', position: 'Free', passingTendency: 2, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Free', pressure: 3, width: 2, aggression: 2, backLine: 'Cover' },
+
+                // 3) 4-2-4
+                3:  { buildUpSpeed: 3, speed: 3, passingDistance: 1, mentality: 'Attack', position: 'Organised', passingTendency: 1, crossingTendency: 1, shootingTendency: 3, attackPosition: 'Organised', pressure: 3, width: 2, aggression: 2, backLine: 'Cover' },
+
+                // 4) 4-1-2-1-2 Narrow
+                4:  { buildUpSpeed: 1, speed: 1, passingDistance: 1, mentality: 'Attack', position: 'Organised', passingTendency: 2, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Organised', pressure: 3, width: 2, aggression: 3, backLine: 'Offside trap' },
+
+                // 5) 4-2-1-3
+                5:  { buildUpSpeed: 2, speed: 2, passingDistance: 1, mentality: 'Attack', position: 'Organised', passingTendency: 2, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Organised', pressure: 3, width: 1, aggression: 2, backLine: 'Cover' },
+
+                // 6) 4-2-3-1 Narrow
+                6:  { buildUpSpeed: 1, speed: 1, passingDistance: 1, mentality: 'Attack', position: 'Organised', passingTendency: 2, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Organised', pressure: 3, width: 1, aggression: 3, backLine: 'Cover' },
+
+                // ADDITIONAL TACTICS (7-12)
+                // 7) 4-4-2 Holding
+                7:  { buildUpSpeed: 2, speed: 2, passingDistance: 1, mentality: 'Balanced', position: 'Organised', passingTendency: 1, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Free', pressure: 2, width: 2, aggression: 3, backLine: 'Cover' },
+
+                // 8) 3-5-2
+                8:  { buildUpSpeed: 1, speed: 1, passingDistance: 1, mentality: 'Attack', position: 'Organised', passingTendency: 1, crossingTendency: 1, shootingTendency: 3, attackPosition: 'Free', pressure: 2, width: 1, aggression: 3, backLine: 'Offside trap' },
+
+                // 9) 4-2-3-1 Wide
+                9:  { buildUpSpeed: 2, speed: 2, passingDistance: 1, mentality: 'Attack', position: 'Organised', passingTendency: 1, crossingTendency: 1, shootingTendency: 2, attackPosition: 'Organised', pressure: 3, width: 1, aggression: 2, backLine: 'Cover' },
+
+                // 10) 5-4-1 Defend
+                10: { buildUpSpeed: 2, speed: 2, passingDistance: 3, mentality: 'Defending', position: 'Free', passingTendency: 2, crossingTendency: 3, shootingTendency: 2, attackPosition: 'Free', pressure: 3, width: 1, aggression: 3, backLine: 'Cover' },
+
+                // 11) 4-3-3 False 9
+                11: { buildUpSpeed: 1, speed: 1, passingDistance: 1, mentality: 'Attack', position: 'Free', passingTendency: 2, crossingTendency: 1, shootingTendency: 3, attackPosition: 'Free', pressure: 3, width: 2, aggression: 2, backLine: 'Cover' },
+
+                // 12) 4-1-4-1
+                12: { buildUpSpeed: 2, speed: 2, passingDistance: 1, mentality: 'Attack', position: 'Free', passingTendency: 1, crossingTendency: 1, shootingTendency: 3, attackPosition: 'Free', pressure: 2, width: 2, aggression: 2, backLine: 'Cover' }
+            };
+
+            for (let i = 1; i <= 34; i++) {
+                if (!tacticStats[i]) {
+                    tacticStats[i] = {
+                        buildUpSpeed: 2,
+                        speed: 2,
+                        passingDistance: 2,
+                        mentality: 'Balanced',
+                        position: 'Organised',
+                        passingTendency: 2,
+                        crossingTendency: 2,
+                        shootingTendency: 2,
+                        attackPosition: 'Organised',
+                        pressure: 2,
+                        width: 2,
+                        aggression: 2,
+                        backLine: 'Cover'
+                    };
+                }
+            }
+
+            function getTacticNumberFromImg(img) {
+                const src = img.getAttribute('src') || '';
+                const m = src.match(/manager-tactic-(\d+)\./);
+                if (m && m[1]) return Number(m[1]);
+                const alt = img.getAttribute('alt') || '';
+                const m2 = alt.match(/(\d+)/);
+                if (m2 && m2[1]) return Number(m2[1]);
+                return null;
+            }
+
+            function ensureStatBar() {
+                let el = document.getElementById(STAT_BAR_ID);
+                if (el) return el;
+                // prevent duplicate bars on hot reload/navigation
+                // (not strictly needed, but safe)
+
+                // Find the dropdown section and insert after it
+                const dropdownSection = document.querySelector('.more-tactics').closest('.subsection');
+                if (!dropdownSection) return null;
+
+                el = document.createElement('div');
+                el.id = STAT_BAR_ID;
+                el.className = 'manager-tactic-statbar';
+
+                el.innerHTML = `
+                    <div class="manager-tactic-statbar-inner">
+                        <div class="manager-tactic-statbar-title">Selected Tactic Stats</div>
+
+                        <div class="stat-block">
+                            <div class="stat-section-title">Build up</div>
+                            <div class="stat-row" data-key="speed">
+                                <div class="stat-label">Speed</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row" data-key="passingDistance">
+                                <div class="stat-label">Passing distance</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row stat-row-text" data-key="mentality">
+                                <div class="stat-label">Mentality</div>
+                                <div class="stat-text">-</div>
+                                <div></div>
+                            </div>
+                            <div class="stat-row stat-row-text" data-key="position">
+                                <div class="stat-label">Position</div>
+                                <div class="stat-text">-</div>
+                                <div></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-block">
+                            <div class="stat-section-title">Attack</div>
+                            <div class="stat-row" data-key="passingTendency">
+                                <div class="stat-label">Passing tendency</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row" data-key="crossingTendency">
+                                <div class="stat-label">Crossing tendency</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row" data-key="shootingTendency">
+                                <div class="stat-label">Shooting tendency</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row stat-row-text" data-key="attackPosition">
+                                <div class="stat-label">Position</div>
+                                <div class="stat-text">-</div>
+                                <div></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-block">
+                            <div class="stat-section-title">Defense</div>
+                            <div class="stat-row" data-key="pressure">
+                                <div class="stat-label">Pressure</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row" data-key="width">
+                                <div class="stat-label">Width</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row" data-key="aggression">
+                                <div class="stat-label">Aggression</div>
+                                <div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div>
+                                <div class="stat-value">0</div>
+                            </div>
+                            <div class="stat-row stat-row-text" data-key="backLine">
+                                <div class="stat-label">Back Line</div>
+                                <div class="stat-text">-</div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                dropdownSection.parentElement.insertBefore(el, dropdownSection.nextSibling);
+                return el;
+            }
+
+            function applyStatsToBar(barEl, stats) {
+                if (!barEl || !stats) return;
+
+                const maxBars = 3;
+
+                setBarFill(barEl.querySelector('[data-key="speed"]'), stats.speed, maxBars);
+                setBarFill(barEl.querySelector('[data-key="passingDistance"]'), stats.passingDistance, maxBars);
+
+                setBarFill(barEl.querySelector('[data-key="passingTendency"]'), stats.passingTendency, maxBars);
+                setBarFill(barEl.querySelector('[data-key="crossingTendency"]'), stats.crossingTendency, maxBars);
+                setBarFill(barEl.querySelector('[data-key="shootingTendency"]'), stats.shootingTendency, maxBars);
+
+                setBarFill(barEl.querySelector('[data-key="pressure"]'), stats.pressure, maxBars);
+                setBarFill(barEl.querySelector('[data-key="width"]'), stats.width, maxBars);
+                setBarFill(barEl.querySelector('[data-key="aggression"]'), stats.aggression, maxBars);
+
+                const setText = (key, text) => {
+                    const row = barEl.querySelector('[data-key="' + key + '"]');
+                    if (!row) return;
+                    const t = row.querySelector('.stat-text');
+                    if (t) t.textContent = text;
+                };
+
+                setText('mentality', stats.mentality);
+                setText('position', stats.position);
+                setText('attackPosition', stats.attackPosition);
+                setText('backLine', stats.backLine);
+            }
+
+            function initTacticClicks() {
+                const barEl = ensureStatBar();
+                if (!barEl) return;
+
+                // Both main and additional tactics use .manager-formation-card
+                const allFormationCards = document.querySelectorAll('.manager-formation-card');
+                allFormationCards.forEach((card) => {
+                    card.style.cursor = 'pointer';
+                    card.addEventListener('click', () => {
+                        // highlight selected formation
+                        allFormationCards.forEach((c) => c.classList.remove('is-selected'));
+                        card.classList.add('is-selected');
+
+                        const tacticNum = Number(card.getAttribute('data-tactic'));
+                        if (!tacticNum) return;
+                        const stats = tacticStats[tacticNum];
+                        if (stats) applyStatsToBar(barEl, stats);
+                    });
+                    
+                    // keyboard accessibility (Enter/Space)
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            card.click();
+                        }
+                    });
+                });
+
+                // optional: initialize with tactic 1
+                const firstCard = document.querySelector('.manager-formation-card[data-tactic="1"]');
+                if (firstCard && tacticStats[1]) {
+                    applyStatsToBar(barEl, tacticStats[1]);
+                }
+            }
+
+            initTacticClicks();
+        });
+    </script>
+</body>
+</html>
